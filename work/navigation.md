@@ -2,18 +2,18 @@
 
 ## Inventory
 
-| Fragment Class                                                       | Title            | Layout / XML resource     | Top-level? |         Superclass         |
-|:---------------------------------------------------------------------|:-----------------|:--------------------------|:----------:|:--------------------------:|
-| `PreLoginFragment`*(not built in this phase)                         | (none)           | fragment_pre_login        |     No     |          Fragment          |
-| `LoginFragment`*(not built in this phase)                            | Sign In          | fragment_login            |     No     |          Fragment          |
-| `GameFragment`                                                       | Play             | fragment_game             |    Yes     |          Fragment          |
-| `GameSummaryFragment(a DialogFragment)`* (not built in this phase)   | Game Over        | (none)                    |     No     |          DialogFragment          |
-| `HistoryFragment`                                                   | History          | fragment_history          |    Yes     |          Fragment          |
-| `BadgesFragment`                                                     | Badges           | fragment_badges           |    Yes     |          Fragment          |
-| `ProfileFragment`                                                    | Profile          | fragment_profile          |    Yes     |          Fragment          |
-| `SettingsFragment (a PreferenceFragmentCompat)`                      | Settings         | preferences               |     No     | `PreferenceFragmentCompat` |
-| `WheelOfChangeFragment (a DialogFragment)`*(not built in this phase) | Wheel of Change  | fragment_wheel_of_change  |     No     |          DialogFragment          |
-| `PicturePackagesFragment`*(not built in this phase)                  | Picture Packages | fragment_picture_packages |     No     |          Fragment          |
+| Fragment Class                                                     | Title            | Layout / XML resource     | Top-level? |         Superclass         |
+|:-------------------------------------------------------------------|:-----------------|:--------------------------|:----------:|:--------------------------:|
+| `PreLoginFragment`*(not built in this phase)                       | (none)           | fragment_pre_login        |     No     |          Fragment          |
+| `LoginFragment`*(not built in this phase)                          | Sign In          | fragment_login            |     No     |          Fragment          |
+| `GameFragment`                                                     | Play             | fragment_game             |    Yes     |          Fragment          |
+| `GameSummaryFragment(a DialogFragment)`* (not built in this phase) | Game Over        | (none)                    |     No     |       DialogFragment       |
+| `HistoryFragment`                                                  | History          | fragment_history          |    Yes     |          Fragment          |
+| `BadgesFragment`                                                   | Badges           | fragment_badges           |    Yes     |          Fragment          |
+| `ProfileFragment`                                                  | Profile          | fragment_profile          |     No     |          Fragment          |
+| `SettingsFragment (a PreferenceFragmentCompat)`                    | Settings         | preferences               |     No     | `PreferenceFragmentCompat` |
+| `WheelOfChangeFragment`*(not built in this phase)                  | Wheel of Change  | fragment_wheel_of_change  |     No     |       DialogFragment       |
+| `PicturePackagesFragment`*(not built in this phase)                | Picture Packages | fragment_picture_packages |     No     |          Fragment          |
 
 ## Organization
 
@@ -42,12 +42,9 @@
   `AppBarConfiguration` tied to a `NavController`, and the `NavController` tied to a
   `BottomNavigationView`. (non-tabbed)
 
-- Navigation action and display changes will use the `BottomNavigationView` component, driven by a
-  `PrimaryTabRow` a `FragmentStateAdapter` subclass.
-
 ## General
 
-- View binding will be used in all Fragment subclasses (other than `PreferenceFragmentCompat`.
+- View binding will be used in all Fragment subclasses (other than `PreferenceFragmentCompat`
   subclasses).
 
 - All view binding instance reference properties should be named `binding`. In Kotlin fragments,

@@ -20,7 +20,6 @@ interface GameDao {
     @Delete
     suspend fun delete(game: Game): Int
 
-    // Newest games first
     @Query("SELECT * FROM game WHERE game_id = :gameId")
     fun select(gameId: Long): LiveData<Game>
 
