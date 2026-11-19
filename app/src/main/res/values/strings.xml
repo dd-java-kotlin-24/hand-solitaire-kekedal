@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+  <!-- Destination titles -->
+  <string name="game_title">Play</string>
+  <string name="history_title">History</string>
+  <string name="badges_title">Badges</string>
+  <string name="profile_title">Profile</string>
+  <string name="settings_title">Settings</string>
+
+  <!-- Settings -->
+  <string name="sound_enabled_key" translatable="false">sound_enabled</string>
+  <string name="sound_enabled_title">Sound</string>
+  <string name="music_source_key" translatable="false">music_source</string>
+  <string name="music_source_title">Music source</string>
+  <string name="music_source_default" translatable="false">in_app</string>
+  <string-array name="music_source_entries">
+    <item>In-app music</item>
+    <item>Device music</item>
+  </string-array>
+  <string-array name="music_source_values" translatable="false">
+    <item>in_app</item>
+    <item>device</item>
+  </string-array>
+
+</resources>

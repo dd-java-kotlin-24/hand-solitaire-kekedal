@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:app="http://schemas.android.com/apk/res-auto">
+
+  <SwitchPreferenceCompat
+    app:key="@string/sound_enabled_key"
+    app:title="@string/sound_enabled_title"
+    app:defaultValue="true"/>
+
+  <ListPreference
+    app:key="@string/music_source_key"
+    app:title="@string/music_source_title"
+    app:entries="@array/music_source_entries"
+    app:entryValues="@array/music_source_values"
+    app:defaultValue="@string/music_source_default"
+    app:dependency="@string/sound_enabled_key"
+    app:useSimpleSummaryProvider="true"/>
+
+</PreferenceScreen>
