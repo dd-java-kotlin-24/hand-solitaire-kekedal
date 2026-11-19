@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:tools="http://schemas.android.com/tools"
+  android:id="@+id/nav_graph"
+  app:startDestination="@id/game_fragment">
+
+  <fragment
+    android:id="@+id/game_fragment"
+    android:name="edu.cnm.deepdive.handsolitaire.app.controller.GameFragment"
+    android:label="@string/game_title"
+    tools:layout="@layout/fragment_game"/>
+
+  <fragment
+    android:id="@+id/history_fragment"
+    android:name="edu.cnm.deepdive.handsolitaire.app.controller.HistoryFragment"
+    android:label="@string/history_title"
+    tools:layout="@layout/fragment_history"/>
+
+  <fragment
+    android:id="@+id/badges_fragment"
+    android:name="edu.cnm.deepdive.handsolitaire.app.controller.BadgesFragment"
+    android:label="@string/badges_title"
+    tools:layout="@layout/fragment_badges"/>
+
+  <fragment
+    android:id="@+id/profile_fragment"
+    android:name="edu.cnm.deepdive.handsolitaire.app.controller.ProfileFragment"
+    android:label="@string/profile_title"
+    tools:layout="@layout/fragment_profile"/>
+
+  <fragment
+    android:id="@+id/settings_fragment"
+    android:name="edu.cnm.deepdive.handsolitaire.app.controller.SettingsFragment"
+    android:label="@string/settings_title"/>
+
+</navigation>
