@@ -1,4 +1,4 @@
-package edu.cnm.deepdive.handsolitaire.app.controller
+package edu.cnm.deepdive.handsolitaire.controller
 
 import android.os.Bundle
 import android.view.Menu
