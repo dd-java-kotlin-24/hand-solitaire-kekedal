@@ -28,4 +28,8 @@
   <string name="sign_out">Sign out</string>
   <string name="authentication_failure">Authentication failed. Please try again.</string>
   <string name="login_title">Login</string>
+  <string name="draw">Draw</string>
+  <string name="reduce">Shrink</string>
+  <string name="last_pull">Last Pull</string>
+  <string name="card_image_url_format">https://deckofcardsapi.com/static/img/%1$s%2$s.png</string>
 </resources>

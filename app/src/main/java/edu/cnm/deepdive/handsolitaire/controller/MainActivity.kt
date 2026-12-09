@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import androidx.activity.viewModels
+import androidx.annotation.AnimRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
@@ -12,10 +13,13 @@ import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.onNavDestinationSelected
 import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
+import dagger.hilt.android.AndroidEntryPoint
+import edu.cnm.deepdive.handsolitaire.NavGraphDirections
 import edu.cnm.deepdive.handsolitaire.R
 import edu.cnm.deepdive.handsolitaire.databinding.ActivityMainBinding
 import edu.cnm.deepdive.handsolitaire.viewmodel.UserViewModel
 
+@AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
 
     private val binding by lazy { ActivityMainBinding.inflate(layoutInflater) }
@@ -29,6 +33,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         setupNavigation()
+        setUpViewModels()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -37,12 +42,15 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean =
-        item.onNavDestinationSelected(navController) || super.onOptionsItemSelected(item)
+        item.onNavDestinationSelected(navController) || run {
+            userViewModel.signOut()
+            true
+        } || super.onOptionsItemSelected(item)
 
     override fun onSupportNavigateUp(): Boolean =
         navController.navigateUp(appBarConfiguration) || super.onSupportNavigateUp()
 
-    // FIXME: add sign-out invocation.
+
     private fun setupNavigation() {
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
@@ -61,6 +69,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setUpViewModels() {
-        TODO("Not yet implemented")
+        userViewModel.user.observe(this) { user ->
+            if (user == null && navController.currentDestination?.id != R.id.login_fragment) {
+                navController.navigate(NavGraphDirections.showLogin())
+            }
+        }
     }
 }
