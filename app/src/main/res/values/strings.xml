@@ -23,4 +23,9 @@
     <item>device</item>
   </string-array>
 
+
+  <string name="sign_in">Sign in</string>
+  <string name="sign_out">Sign out</string>
+  <string name="authentication_failure">Authentication failed. Please try again.</string>
+  <string name="login_title">Login</string>
 </resources>

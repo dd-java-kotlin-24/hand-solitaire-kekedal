@@ -6,6 +6,12 @@
   android:id="@+id/nav_graph"
   app:startDestination="@id/game_fragment">
 
+  <action
+    android:id="@+id/show_login"
+    app:destination="@id/login_fragment"
+    app:popUpTo="@id/nav_graph"
+    app:popUpToInclusive="true"/>
+
   <fragment
     android:id="@+id/game_fragment"
     android:name="edu.cnm.deepdive.handsolitaire.controller.GameFragment"
@@ -34,5 +40,18 @@
     android:id="@+id/settings_fragment"
     android:name="edu.cnm.deepdive.handsolitaire.controller.SettingsFragment"
     android:label="@string/settings_title"/>
+
+  <fragment
+    android:id="@+id/login_fragment"
+    android:name="edu.cnm.deepdive.handsolitaire.controller.LoginFragment"
+    android:label="@string/login_title"
+    tools:layout="@layout/fragment_login">
+
+    <action
+      android:id="@+id/show_play"
+      app:destination="@id/game_fragment"
+      app:popUpTo="@id/nav_graph"
+      app:popUpToInclusive="true"/>
+  </fragment>
 
 </navigation>

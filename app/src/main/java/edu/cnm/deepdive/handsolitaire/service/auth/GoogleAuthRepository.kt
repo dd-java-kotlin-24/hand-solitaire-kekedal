@@ -1,4 +1,4 @@
-package edu.cnm.deepdive.handsolitaire.auth
+package edu.cnm.deepdive.handsolitaire.service.auth
 
 import android.app.Activity
 import android.content.Context
@@ -11,7 +11,6 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import dagger.hilt.android.qualifiers.ApplicationContext
 import edu.cnm.deepdive.handsolitaire.R
 import edu.cnm.deepdive.handsolitaire.model.auth.AuthCredential
-import edu.cnm.deepdive.handsolitaire.model.service.auth.TokenParser
 import jakarta.inject.Inject
 import jakarta.inject.Singleton
 
@@ -69,7 +68,7 @@ class GoogleAuthRepository @Inject constructor(
                 throw IllegalStateException("Credential is not a Google ID token credential")
             }
         } catch (e: Exception) {
-            throw AuthRepository.SignInRequired("Sign-In required", e)
+            throw AuthRepository.SignInRequiredException("Sign-In required", e)
 
         }
     }

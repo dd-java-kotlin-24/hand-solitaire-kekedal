@@ -4,8 +4,10 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import edu.cnm.deepdive.handsolitaire.auth.AuthRepository
-import edu.cnm.deepdive.handsolitaire.auth.GoogleAuthRepository
+import edu.cnm.deepdive.handsolitaire.service.auth.AuthRepository
+import edu.cnm.deepdive.handsolitaire.service.auth.GoogleAuthRepository
+import edu.cnm.deepdive.handsolitaire.service.auth.GoogleTokenParser
+import edu.cnm.deepdive.handsolitaire.service.auth.TokenParser
 import jakarta.inject.Singleton
 
 @Module

@@ -1,4 +1,4 @@
-package edu.cnm.deepdive.handsolitaire.auth
+package edu.cnm.deepdive.handsolitaire.service.auth
 
 import android.app.Activity
 import edu.cnm.deepdive.handsolitaire.model.auth.AuthCredential
@@ -13,6 +13,6 @@ interface AuthRepository {
 
     suspend fun signOut()
 
-    class SignInRequired(message: String, cause: Throwable) :
+    class SignInRequiredException(message: String, cause: Throwable) :
         RuntimeException(message, cause)
 }
