@@ -7,14 +7,15 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import dagger.hilt.android.AndroidEntryPoint
 import edu.cnm.deepdive.handsolitaire.adapter.HandAdapter
 import edu.cnm.deepdive.handsolitaire.databinding.FragmentGameBinding
-import edu.cnm.deepdive.handsolitaire.model.domain.Deck
 import edu.cnm.deepdive.handsolitaire.model.domain.Hand
-import kotlin.random.Random
+import edu.cnm.deepdive.handsolitaire.model.game.GameViewModel
+import kotlin.math.roundToInt
 
 @AndroidEntryPoint
 class GameFragment : Fragment() {
@@ -22,6 +23,7 @@ class GameFragment : Fragment() {
     private var _binding: FragmentGameBinding? = null
     private val binding: FragmentGameBinding
         get() = _binding ?: throw IllegalStateException("Binding not initialized")
+    private val viewModel: GameViewModel by activityViewModels()
 
     private var initialOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
 
@@ -31,17 +33,30 @@ class GameFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         _binding = FragmentGameBinding.inflate(inflater, container, false)
+        binding.draw.setOnClickListener {
+            enableInteraction(false)
+            viewModel.draw()
+        }
+        binding.reduce.setOnClickListener {
+            enableInteraction(false)
+            viewModel.reduce()
+        }
+        binding.lastPull.setOnClickListener {
+            enableInteraction(false)
+            viewModel.lastPull()
+        }
+        binding.hand.addItemDecoration(OverlapDecoration())
+        binding.hand.layoutManager =
+            LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        enableInteraction(false)
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val deck = Deck()
-        deck.shuffle(Random.Default)
-        val hand = Hand(deck)
-        binding.hand.addItemDecoration(OverlapDecoration())
-        binding.hand.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
-        binding.hand.adapter = HandAdapter(hand, requireContext())
+        viewModel.hand.observe(viewLifecycleOwner) { hand ->
+            handleHand(hand)
+        }
     }
 
     override fun onResume() {
@@ -62,6 +77,22 @@ class GameFragment : Fragment() {
         super.onDestroyView()
     }
 
+    private fun handleHand(hand: Hand) {
+        enableInteraction(true) // FIXME: see below
+        // TODO: use the properties of hand and hand.deck to re-enable or otherwise update the state
+        //  (enabled/disabled, visible/invisible/gone) of the buttons and any other widgets as appropriate.
+        binding.hand.adapter = HandAdapter(hand, requireContext())
+        binding.hand.scrollToPosition(hand.cards.indices.last)
+    }
+
+    private fun enableInteraction(isEnabled: Boolean) {
+        binding.draw.isEnabled = isEnabled
+        binding.reduce.isEnabled = isEnabled
+        binding.lastPull.isEnabled = isEnabled
+        // TODO: disable other widgets as appropriate.
+
+    }
+
     private class OverlapDecoration : RecyclerView.ItemDecoration() {
 
         override fun getItemOffsets(
@@ -71,7 +102,7 @@ class GameFragment : Fragment() {
             state: RecyclerView.State
         ) {
 //            if (parent.getChildAdapterPosition(view) != 0) {
-                outRect.set(0, 0, -300, 0)
+            outRect.set(0, 0, (-0.5 * parent.height).roundToInt(), 0)
 //            }
         }
     }

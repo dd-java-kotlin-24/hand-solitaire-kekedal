@@ -3,12 +3,12 @@ package edu.cnm.deepdive.handsolitaire.service
 import edu.cnm.deepdive.handsolitaire.model.domain.Deck
 import edu.cnm.deepdive.handsolitaire.model.domain.Hand
 import jakarta.inject.Inject
-import java.util.concurrent.CompletableFuture
-import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.future.future
+import java.util.concurrent.CompletableFuture
+import kotlin.random.Random
 
 class GameServiceImpl @Inject constructor(private val random: Random) : GameService {
 
