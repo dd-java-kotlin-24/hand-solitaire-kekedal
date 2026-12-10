@@ -16,7 +16,12 @@
 package edu.cnm.deepdive.handsolitaire
 
 import android.app.Application
+import coil3.ImageLoader
+import coil3.PlatformContext
+import coil3.SingletonImageLoader
+import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import dagger.hilt.android.HiltAndroidApp
+import okhttp3.OkHttpClient
 
 /**
  * Initializes (in the [.onCreate] method) application-level resources that cannot be
@@ -24,8 +29,18 @@ import dagger.hilt.android.HiltAndroidApp
  * `AndroidManifest.xml`, or it will not be loaded and used by the Android system.
  */
 @HiltAndroidApp
-class HandSolitaireApplication : Application() {
+class HandSolitaireApplication : Application(), SingletonImageLoader.Factory {
      override fun onCreate() {
         super.onCreate()
+    }
+
+    override fun newImageLoader(context: PlatformContext): ImageLoader {
+        val client = OkHttpClient.Builder()
+            .build()
+        return ImageLoader.Builder(context)
+            .components {
+                add(OkHttpNetworkFetcherFactory(callFactory = { client }))
+            }
+            .build()
     }
 }

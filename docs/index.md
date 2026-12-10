@@ -7,11 +7,13 @@ order: 0
 {% include ddc-abbreviations.md %}
 
 ## Page contents
+
 {:.no_toc}
 
 {:.collapsible.collapsed}
+
 - ToC
-{:toc}
+  {:toc}
 
 ## Summary
 
@@ -40,16 +42,13 @@ the solitaire model. I play Hand Solitaire when I want to restore peace and sere
 - See an end-of-game summary showing the number of cards remaining and the badge earned.
 - View game history, badges earned, and best time.
 - Choose a Picture Package (stretch goal).
-- Change settings, such as turning sound on or off and choosing a music source.
 
 ### Order of play
 
 1. If the top card is the same suit as the 4th card, the two cards between them are discarded.
 2. If the top card is the same rank as the 4th card, all four cards are discarded.
-3. If there is no match, the player draws one more card onto the front of the hand and compares the
-   new top four cards in the same way.
-4. If the whole deck has been drawn and the player still has cards in their hand, they can move the
-   last card in the hand to the front and see how that plays, up to three times.
+3. If there is no match, the player draws another card onto the front of the hand and compares the new top four cards in the same way.
+4. If the whole deck has been drawn and the player still has cards in their hand, they can move the last card in the hand to the front and see how that plays, up to three times.
 5. After the third move from the back, the game is over. The player has lost if any cards are left
    in their hand.
 
@@ -62,8 +61,7 @@ Scoring has only three parameters:
   9–12, and 13 or more cards remaining).
 - A possible time bonus if the player beats their prior best time.
 
-At the end of each game, the number of cards remaining in the hand is displayed and the appropriate
-badge is awarded.
+At the end of each game, the number of cards remaining in the hand is displayed and the appropriate badge is awarded.
 
 **_Badges_** are awarded at the following levels:
 
@@ -78,7 +76,7 @@ badge is awarded.
 ### Player
 
 - Display name
-- Avatar (character) selection
+- Avatar (character) selection //Stretch Goal
 - Date the player was created
 
 ### Game (one record per game played)
@@ -108,16 +106,14 @@ From these we can calculate: games won (0 cards remaining), badge earned, best t
 ### Settings (stored as app preferences, not in the database)
 
 - Sound on/off
-- Music source (in-app or the device's own music)
+- Music source (the device's own music)
 - Currently selected Picture Package
 
 ## Device/external services
 
 - Art images for Picture Packages from a museum collection API. A likely candidate is The
-  Metropolitan Museum of Art Collection API (free, no key required); the source is still to be
-  confirmed.
-- A music source for Picture Packages (to be determined).
-- Internet access to download images, and caching of downloaded images on the device.
+  Metropolitan Museum of Art Collection API (free, no key required) or the J. Paul Getty Museum Collection API (free, no key required).
+
 
 ## Stretch goals and possible enhancements
 

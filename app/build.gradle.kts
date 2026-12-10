@@ -139,6 +139,10 @@ dependencies {
     implementation(libs.dagger.core)
     ksp(libs.hilt.compiler)
 
+    //Coil dependency-injection library
+    implementation(libs.coil.core)
+    implementation("io.coil-kt.coil3:coil-network-okhttp:${libs.versions.coil.get()}")
+
     // Gson (Google JSON parser) library
     // implementation(libs.gson)
 
@@ -163,7 +167,7 @@ dependencies {
 
     // OkHttp core & logging libraries
     // implementation(libs.okio)
-    // implementation(libs.okhttp)
+     implementation(libs.okhttp)
     // implementation(libs.logging.interceptor)
 
     // Libraries for JVM-based testing.

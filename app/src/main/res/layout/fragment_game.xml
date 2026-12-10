@@ -10,8 +10,7 @@
   <androidx.recyclerview.widget.RecyclerView
     android:id="@+id/hand"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="horizontal"/>
+    android:layout_height="match_parent"/>
 
   <Button
     android:id="@+id/draw"

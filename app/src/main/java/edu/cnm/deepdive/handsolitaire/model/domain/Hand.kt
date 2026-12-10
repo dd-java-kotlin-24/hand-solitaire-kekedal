@@ -22,24 +22,24 @@ class Hand(val deck: Deck) {
 
     fun draw() {
         check(!isDeckEmpty) { "Cannot draw from empty deck" }
-        _cards.addFirst(deck.draw())
+        _cards.addLast(deck.draw())
     }
 
     fun reduce() {
         if (_cards.size >= 4) {
-            val firstCard = _cards[0]
-            val fourthCard = _cards[3]
+            val firstCard = _cards.last()
+            val fourthCard = _cards[_cards.size - 4]
             if (firstCard.rank == fourthCard.rank) {
-                _cards.subList(0, 4).clear()
+                _cards.subList(_cards.size - 4, _cards.size).clear()
             } else if (firstCard.suit == fourthCard.suit) {
-                _cards.subList(1, 3).clear()
+                _cards.subList(_cards.size - 3, _cards.size - 1).clear()
             }
         }
     }
 
     fun lastPull() {
         check(!isLastPullDone && isDeckEmpty) { "Only three pulls valid at end of deck" }
-        _cards.addFirst(_cards.removeLast())
+        _cards.addLast(_cards.removeFirst())
         lastPullCount--
     }
 
