@@ -1,23 +1,38 @@
 package edu.cnm.deepdive.handsolitaire.model.game
 
+import android.util.Log
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
+import dagger.hilt.android.lifecycle.HiltViewModel
 import edu.cnm.deepdive.handsolitaire.model.domain.Hand
+import edu.cnm.deepdive.handsolitaire.service.GameService
+import jakarta.inject.Inject
 
+@HiltViewModel
+class GameViewModel @Inject constructor(gameService: GameService) {
 
-class GameViewModel() {
+    val hand: LiveData<Hand>
+        field: MutableLiveData<Hand> = MutableLiveData()
+    val throwable: LiveData<Throwable>
+        field: MutableLiveData<Throwable> = MutableLiveData()
 
-    private fun <T> hand() {
-        TODO("Not yet implemented")
+    fun newGame() {
+        TODO("Provide the implementation")
     }
 
-    fun liveData(hand<Hand>): hand<Hand> {
-        return hand<Hand>()
+    fun reduce() {
+        TODO("Provide the implementation")
     }
 
-    fun newGame() {}
+    fun lastPull() {
+        TODO("Provide the return value")
+    }
 
-    fun reduce() {}
-
-    fun lastPull(): Int {
-        return TODO("Provide the return value")
+    private fun postThrowable(throwable: Throwable): Void? {
+        Log.e(tag, throwable.message, throwable)
+        this.throwable.postValue(throwable)
+        return null
     }
 }
+
+private val tag: String = GameViewModel::class.java.simpleName
