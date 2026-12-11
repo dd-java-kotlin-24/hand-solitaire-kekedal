@@ -44,6 +44,15 @@
     app:layout_constraintEnd_toEndOf="@id/draw"
     app:layout_constraintTop_toBottomOf="@id/reduce"/>
 
+  <Button
+    android:id="@+id/new_game"
+    android:layout_width="@dimen/game_button_width"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="@dimen/half_dynamic_spacing"
+    android:text="@string/new_game"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintEnd_toEndOf="@id/draw"
+    app:layout_constraintTop_toBottomOf="@id/last_pull"/>
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
