@@ -11,6 +11,9 @@ class Deck {
 
     private val cards: MutableList<Card> = mutableListOf()
 
+    val size: Int
+        get() = cards.size
+
     val isEmpty: Boolean
         get() = cards.isEmpty()
 
